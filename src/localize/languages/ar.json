@@ -1,0 +1,81 @@
+{
+  "common": {
+    "version": "الإصدار",
+    "title": "الطقس كل ساعة",
+    "title_card": "بطاقة الطقس كل ساعة",
+    "description": "بطاقة تعرض أحوال الطقس لكل ساعة على شكل شريط.",
+    "invalid_configuration": "إعدادات غير صالحة"
+  },
+  "editor": {
+    "entity": "الكيان (مطلوب)",
+    "name": "الاسم (اختياري)",
+    "segments_to_show": "عدد فترات التوقعات المعروضة (اختياري)",
+    "offset": "عدد فترات التوقعات التي تُزاح بها البداية (اختياري)",
+    "icons": "إظهار أيقونات بدلًا من التسميات النصية",
+    "show_current": "إظهار الطقس الحالي كأول فترة",
+    "auto_label_spacing": "تقليل التسميات تلقائيًا عندما تكون البطاقة ضيقة",
+    "label_spacing": "عدد فترات التوقعات بين تسميات الوقت ودرجة الحرارة (اختياري)",
+    "show_wind": "إظهار سرعة الرياح واتجاهها",
+    "show_date": "إظهار التواريخ",
+    "show_precipitation_amounts": "إظهار كمية الهطول",
+    "show_precipitation_probability": "إظهار احتمال الهطول",
+    "none": "لا شيء",
+    "speed_and_direction": "السرعة والاتجاه",
+    "speed_only": "السرعة فقط",
+    "direction_only": "الاتجاه فقط",
+    "barb": "كرمز سهم الرياح",
+    "barb_and_speed": "كرمز سهم الرياح مع السرعة",
+    "barb_and_direction": "كرمز سهم الرياح مع الاتجاه",
+    "barb_speed_and_direction": "كرمز سهم الرياح مع السرعة والاتجاه",
+    "all": "الكل",
+    "on_day_boundaries": "عند بداية كل يوم"
+  },
+  "errors": {
+    "missing_entity": "الكيان entity غير موجود في الإعدادات",
+    "too_many_segments_requested": "عدد فترات التوقعات المطلوب في num_segments كبير جدًا. يجب أن يكون أقل من أو يساوي عدد الفترات في كيان التوقعات.",
+    "must_be_int": "يجب أن يكون عددًا صحيحًا زوجيًا أكبر من أو يساوي 2",
+    "invalid_colors": "الألوان التالية في إعداداتك غير صالحة:",
+    "must_be_positive_int": "يجب أن يكون عددًا صحيحًا موجبًا",
+    "offset_must_be_positive_int": "يجب أن تكون قيمة offset عددًا صحيحًا موجبًا",
+    "forecast_not_available": "التوقعات غير متاحة",
+    "check_entity": "تحقق من كيان التوقعات المضبوط.",
+    "invalid_value_icon_fill": "يجب أن تكون قيمة icon_fill عددًا صحيحًا موجبًا أو إحدى القيمتين 'single' أو 'full'"
+  },
+  "conditions": {
+    "clear": "صافٍ",
+    "cloudy": "غائم",
+    "fog": "ضباب",
+    "hail": "برَد",
+    "thunderstorm": "عاصفة رعدية",
+    "partlyCloudy": "غائم جزئيًا",
+    "partlyCloudyNight": "غائم جزئيًا (ليلًا)",
+    "heavyRain": "أمطار غزيرة",
+    "rain": "أمطار",
+    "snow": "ثلوج",
+    "mixedPrecip": "هطول مختلط",
+    "sunny": "مشمس",
+    "windy": "عاصف"
+  },
+  "direction": {
+    "n": "ش",
+    "nne": "ش ش ق",
+    "ne": "ش ق",
+    "ene": "ق ش ق",
+    "e": "ق",
+    "ese": "ق ج ق",
+    "se": "ج ق",
+    "sse": "ج ج ق",
+    "s": "ج",
+    "ssw": "ج ج غ",
+    "sw": "ج غ",
+    "wsw": "غ ج غ",
+    "w": "غ",
+    "wnw": "غ ش غ",
+    "nw": "ش غ",
+    "nnw": "ش ش غ"
+  },
+  "card": {
+    "now": "الآن",
+    "chance_of_precipitation": "احتمال الهطول {0}%"
+  }
+}
