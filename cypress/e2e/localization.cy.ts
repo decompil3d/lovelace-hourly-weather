@@ -42,6 +42,7 @@ describe('Localization', () => {
       .should('have.text', 'Nublado');
   });
   const expectedTranslations = {
+    ar: 'غائم',
     bg: 'Облачно',
     cs: 'Oblačno',
     da: 'Skyet',
