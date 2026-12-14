@@ -12,19 +12,32 @@ jobs:
       - uses: actions/checkout@v7
 
       # Build
-      - name: Build the file
+      - name: Build the files
         run: |
           cd /home/runner/work/lovelace-hourly-weather/lovelace-hourly-weather
           npm install
           npm run build
+          (cd dist && zip -r ../hourly-weather.zip .)
+          # Single file for Home Assistant before 2026.12, which can't install the zip
+          npm run vite:build -- --mode single-file
 
-      # Upload build file to the release as an asset.
-      - name: Upload zip to release
+      # Upload build files to the release as assets.
+      - name: Upload single file to release
         uses: svenstaro/upload-release-action@v2
 
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: /home/runner/work/lovelace-hourly-weather/lovelace-hourly-weather/dist/hourly-weather.js
           asset_name: hourly-weather.js
+          tag: ${{ github.ref }}
+          overwrite: true
+
+      - name: Upload zip to release
+        uses: svenstaro/upload-release-action@v2
+
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: /home/runner/work/lovelace-hourly-weather/lovelace-hourly-weather/hourly-weather.zip
+          asset_name: hourly-weather.zip
           tag: ${{ github.ref }}
           overwrite: true
