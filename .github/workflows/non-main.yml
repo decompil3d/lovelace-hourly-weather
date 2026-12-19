@@ -22,9 +22,9 @@ jobs:
       - name: Save artifact
         uses: actions/upload-artifact@v7
         with:
-          name: hourly-weather.js
+          name: hourly-weather
           retention-days: 5
-          path: /home/runner/work/lovelace-hourly-weather/lovelace-hourly-weather/dist/hourly-weather.js
+          path: /home/runner/work/lovelace-hourly-weather/lovelace-hourly-weather/dist/
       - name: Run tests
         uses: cypress-io/github-action@v7
         with:
