@@ -72,6 +72,37 @@ describe('Internationalization', () => {
       .should('have.text', '17:00');
   });
 
+  it('defaults to 12 hour for languages that do not write AM and PM', () => {
+    cy.visitHarness();
+    cy.setLocale({
+      language: 'ko',
+      number_format: 'language',
+      time_format: 'language'
+    });
+    cy.get('weather-bar')
+      .shadow()
+      .find('div.axes > div.bar-block div.hour')
+      .first()
+      .should('have.text', '오후 5');
+  });
+
+  it('hides minutes for languages that write a dot between hours and minutes', () => {
+    cy.visitHarness();
+    cy.configure({
+      hide_minutes: true,
+    });
+    cy.setLocale({
+      language: 'da',
+      number_format: 'language',
+      time_format: 'language'
+    });
+    cy.get('weather-bar')
+      .shadow()
+      .find('div.axes > div.bar-block div.hour')
+      .first()
+      .should('have.text', '17');
+  });
+
   describe('Number formatting', () => {
     beforeEach(() => {
       cy.visitHarness();
