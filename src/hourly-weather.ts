@@ -891,24 +891,28 @@ export class HourlyWeatherCard extends LitElement {
 
   private formatHour(time: Date, locale: FrontendLocaleData, hideMinutes: boolean): string {
     const formatted = this.formatTime(time, locale);
-    if (hideMinutes || formatted.includes('AM') || formatted.includes('PM')) {
-      // Drop ':00' in 12 hour time
-      return formatted.replace(':00', '');
+    if (hideMinutes || this.usesHour12(locale)) {
+      // Drop ':00' in 12 hour time. Some languages write '.00' or use their own digits.
+      const zeros = new Intl.NumberFormat(locale.language, { minimumIntegerDigits: 2 }).format(0);
+      return formatted.replace(`:${zeros}`, '').replace(`.${zeros}`, '');
     }
     return formatted;
   }
 
-  private formatTime(time: Date, locale: FrontendLocaleData): string {
-    let hour12 = locale.time_format === TimeFormat.am_pm;
+  private usesHour12(locale: FrontendLocaleData): boolean {
     if (locale.time_format === TimeFormat.language || locale.time_format === TimeFormat.system) {
       const language = locale.time_format === TimeFormat.language ? locale.language : undefined;
-      const sample = new Date().toLocaleString(language);
-      hour12 = sample.includes('AM') || sample.includes('PM');
+      // Not every 12 hour language writes AM and PM, so ask Intl like the Home Assistant frontend does
+      return !!new Intl.DateTimeFormat(language, { hour: 'numeric' }).resolvedOptions().hour12;
     }
+    return locale.time_format === TimeFormat.am_pm;
+  }
+
+  private formatTime(time: Date, locale: FrontendLocaleData): string {
     return this.formatDateTime(time, {
       hour: 'numeric',
       minute: '2-digit',
-      hour12,
+      hour12: this.usesHour12(locale),
     });
   }
 
