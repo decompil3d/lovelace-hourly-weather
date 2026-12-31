@@ -5,6 +5,8 @@ import { visualizer } from 'rollup-plugin-visualizer';
 
 export default defineConfig(({ mode }) => {
   const isDev = mode === 'development';
+  // `vite build --mode single-file` builds one file for Home Assistant before 2026.12, which can't install the zip
+  const isSingleFile = mode === 'single-file';
 
   // Read Tippy CSS at config load time
   const tippyCss = fs.readFileSync(path.join(import.meta.dirname, 'node_modules/tippy.js/dist/tippy.css'), 'utf8');
@@ -37,7 +39,7 @@ export default defineConfig(({ mode }) => {
 
     build: {
       outDir: 'dist',
-      // Generate a single standalone ES module bundle for Home Assistant
+      // Generate a standalone ES module bundle for Home Assistant
       lib: {
         entry: path.resolve(import.meta.dirname, 'src/hourly-weather.ts'),
         formats: ['es'],
@@ -49,10 +51,10 @@ export default defineConfig(({ mode }) => {
       minify: !isDev,
       // Enable inline source maps in dev
       sourcemap: isDev ? 'inline' : false,
-      // Prevent code-splitting so HA gets one single file
+      // Split the editor into a chunk that loads only when it is opened, shipped in the release zip
       rollupOptions: {
         output: {
-          codeSplitting: false,
+          codeSplitting: !isSingleFile,
         },
         // Keeps visualizer working in Vite
         plugins: [
